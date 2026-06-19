@@ -2,7 +2,7 @@
 
 Official Implementation of **Provably Transformers Harness Multi-Concept Word Semantics for Efficient In-Context Learning**.
 
-This repository contains a reader-friendly reproduction entry point plus the original long-running scripts from the private `DL` working directory.
+This repository contains code for reproducing the simulation figures in the paper.
 
 ## Quick Start
 
@@ -15,19 +15,18 @@ python3 reproduce_figures.py
 
 The command writes:
 
-- `Figures/multiconcept_icl_demo.png`
-- `Figures/multiconcept_icl_demo.json`
+- `Figures/Figure_2_learning_dynamics.png`
 
-The quick script trains a compact residual attention retriever on synthetic multi-concept word semantics and plots training loss, ID/OOD 0-1 error, correct-token attention, and learned projection dynamics.
+The default command uses the paper-scale simulation hyperparameters (`d=1000`, `n_test=5000`, `batch_size=16`, `training_epoch=100`, `weight_decay=0.002`, `gamma=10000`, `OOD2`) and reproduces the learning-dynamics figure from the paper: training/test loss, correct attention weight, attention projection dynamics, and MLP projection dynamics.
 
 ## Reproduced Figure
 
-![Reproduced multi-concept ICL figure](Figures/multiconcept_icl_demo.png)
+![Reproduced multi-concept ICL Figure 2](Figures/Figure_2_learning_dynamics.png)
 
 ## Repository Layout
 
-- `reproduce_figures.py`: self-contained, deterministic CPU reproduction for a smoke-test figure.
-- `src/legacy/`: paper-scale scripts copied from the original `DL` codebase. These scripts preserve the original hard-coded experiment settings and can be used for longer runs.
+- `reproduce_figures.py`: self-contained reproduction entry point.
+- `src/legacy/`: reference scripts for paper-scale experiments.
 - `CITATION.bib`: BibTeX entry for the paper.
 
 ## Citation
